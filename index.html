@@ -1116,6 +1116,69 @@ footer span {
 @media(max-width:520px){ #secretHint{right:10px;bottom:10px;padding:10px 13px;font-size:11px} #secretPage{padding-left:15px;padding-right:15px} .secret-letter p{font-size:14px} .secret-flower-scene{min-height:245px} }
 @media(prefers-reduced-motion:reduce){ #secretPage *,#secretPage *::before,#secretPage *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important} }
 
+
+
+/* SPOTIFY PLAYLIST — añadido sin modificar los estilos existentes */
+.spotify-section {
+    padding: 85px 22px;
+    background: radial-gradient(ellipse at 50% 35%, #173b2b33, transparent 68%);
+}
+.spotify-card {
+    max-width: 720px;
+    margin: 35px auto 0;
+    padding: clamp(18px, 4vw, 30px);
+    border: 1px solid #1db95455;
+    border-radius: 25px;
+    background: linear-gradient(145deg, #102219bb, #111020ee 72%);
+    box-shadow: 0 18px 65px #0005, 0 0 35px #1db95412;
+    animation: spotifyArrival .9s ease both;
+}
+.spotify-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    color: #b9ffd0;
+    font: 12px Arial, sans-serif;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+.spotify-heading span { font-size: 23px; letter-spacing: 0; }
+.spotify-title {
+    margin: 0 0 10px;
+    color: #f7eaff;
+    font-size: clamp(1.8rem, 6vw, 2.7rem);
+}
+.spotify-description {
+    max-width: 540px;
+    margin: 0 auto 23px;
+    color: #c9c5df;
+}
+.spotify-frame {
+    display: block;
+    width: 100%;
+    height: 380px;
+    border: 0;
+    border-radius: 14px;
+    background: #121212;
+}
+.spotify-open {
+    margin-top: 18px;
+    border-color: #1db95488;
+    background: linear-gradient(130deg, #168b42, #1db954);
+    color: #07130b;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    text-decoration: none;
+}
+.spotify-open:hover { box-shadow: 0 0 28px #1db95444; }
+@keyframes spotifyArrival { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 600px) {
+    .spotify-section { padding: 70px 16px; }
+    .spotify-frame { height: 352px; }
+}
+
 </style>
 </head>
 
@@ -1316,6 +1379,35 @@ footer span {
             Cada flor es un pequeño recordatorio de que eres hermosa,
             de que me encantas y de que quiero que nunca lo olvides.
         </p>
+    </div>
+</section>
+
+
+
+<!-- SPOTIFY PLAYLIST -->
+<section class="spotify-section reveal" id="playlist">
+    <div class="container">
+        <p class="eyebrow">A little soundtrack for us</p>
+        <h2 class="gradient spotify-title">Songs that remind me of you ♡</h2>
+        <p class="spotify-description">
+            Algunas canciones dicen lo que a veces no sé cómo explicar.
+            Esta playlist también es una pequeña parte de lo que quiero compartir contigo.
+        </p>
+
+        <div class="spotify-card">
+            <div class="spotify-heading"><span aria-hidden="true">♫</span> Our little playlist</div>
+            <iframe
+                class="spotify-frame"
+                src="https://open.spotify.com/embed/playlist/4kMv6k17VFac0OFiE4w6Rw?utm_source=generator&theme=0"
+                title="Playlist de Spotify para Nati"
+                loading="lazy"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                referrerpolicy="strict-origin-when-cross-origin">
+            </iframe>
+            <a class="btn spotify-open" href="https://open.spotify.com/playlist/4kMv6k17VFac0OFiE4w6Rw?si=kIAUGOkKSvGKu69ezJU0-Q" target="_blank" rel="noopener noreferrer">
+                ♫ Abrir en Spotify
+            </a>
+        </div>
     </div>
 </section>
 
