@@ -1179,11 +1179,334 @@ footer span {
     .spotify-frame { height: 352px; }
 }
 
+/* =========================================
+   TWO MONTHS — ANNIVERSARY EXPERIENCE
+========================================= */
+.anniversary-section{position:relative;padding:105px 20px 115px;overflow:hidden;background:radial-gradient(ellipse at 50% 8%,#38204b55,transparent 55%),linear-gradient(180deg,#090814 0%,#100c1c 52%,#080811 100%)}
+.anniversary-section:before,.anniversary-section:after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;filter:blur(90px);opacity:.15;pointer-events:none}
+.anniversary-section:before{background:#d77ac4;top:12%;left:-180px}.anniversary-section:after{background:#8174ef;right:-190px;bottom:10%}
+.anniversary-wrap{position:relative;z-index:1;max-width:1050px;margin:auto}
+.anniversary-kicker{text-align:center;color:#e9b8e2;font:10px Arial,sans-serif;letter-spacing:5px;text-transform:uppercase}
+.anniversary-title{text-align:center;font-size:clamp(38px,7vw,68px);font-weight:400;line-height:1.08;margin:17px 0 13px}
+.anniversary-intro{max-width:650px;margin:0 auto 48px;text-align:center;color:#d4c9df;font-size:15px;line-height:1.9}
+.anniversary-intro em{color:#ffc6e7;font-style:normal}
+.anniv-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+.anniv-card{min-width:0;padding:clamp(20px,3.5vw,30px);border:1px solid #e6c5f025;border-radius:25px;background:linear-gradient(145deg,#1c1729e8,#100e1beF);box-shadow:0 18px 65px #0005,inset 0 1px #ffffff08;backdrop-filter:blur(12px)}
+.anniv-card-top{display:flex;align-items:center;gap:10px;color:#f5c5e6;font:10px Arial,sans-serif;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:12px}
+.anniv-card h3{font:400 clamp(23px,3vw,30px) Georgia,serif;color:#fff1fb;margin-bottom:9px}
+.anniv-card p{color:#cfc5d9;font-size:13px;line-height:1.75}
+.anniv-puzzle-board{width:min(100%,360px);aspect-ratio:1;margin:22px auto 15px;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:6px;border-radius:17px;background:#080711;border:1px solid #d9b4e52c;box-shadow:0 12px 35px #0007;touch-action:manipulation}
+.anniv-tile{position:relative;min-width:0;aspect-ratio:1;border:1px solid #ffffff20;border-radius:8px;background-image:var(--puzzle-image);background-size:300% 300%;background-repeat:no-repeat;cursor:pointer;transition:transform .18s,border-color .18s,filter .18s;overflow:hidden}
+.anniv-tile:not(.empty):hover{transform:scale(.97);border-color:#ffd1ed;filter:brightness(1.15)}
+.anniv-tile:focus-visible,.word-tile:focus-visible,.anniv-action:focus-visible{outline:2px solid #ffd1ed;outline-offset:3px}
+.anniv-tile.empty{background:linear-gradient(145deg,#1c1729,#0b0a14);border:1px dashed #c6a4d75c;cursor:default}
+.anniv-tile.selected{outline:2px solid #ffd1ed;outline-offset:-3px;box-shadow:inset 0 0 24px #ffc5e755}
+.anniv-help{text-align:center!important;font-size:11px!important;color:#a99bb7!important}
+.anniv-status{min-height:22px;margin-top:10px!important;text-align:center;color:#f4c5e5!important;font-size:12px!important}
+.anniv-word-board{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:25px auto 17px;min-height:165px;align-content:center}
+.word-tile{border:1px solid #d9b9e94a;border-radius:13px;padding:12px 14px;background:linear-gradient(145deg,#31213d,#1a1526);color:#fce9f7;font-size:13px;cursor:pointer;box-shadow:0 7px 20px #0003;transition:transform .2s,background .2s,border-color .2s}
+.word-tile.selected{background:linear-gradient(145deg,#70466d,#372342);border-color:#ffd1ed;transform:translateY(-4px);box-shadow:0 0 22px #e99bdc35}
+.anniv-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.anniv-action{border:1px solid #e9bce65c;border-radius:999px;padding:11px 18px;background:#ffffff08;color:#f8d9ee;font:11px Arial,sans-serif;letter-spacing:.5px;cursor:pointer;transition:background .2s,transform .2s,box-shadow .2s}
+.anniv-action:hover{background:#d98fc326;transform:translateY(-2px);box-shadow:0 8px 22px #d98fc31c}
+.anniv-action.primary{background:linear-gradient(100deg,#9c5d9c,#6e5ba9);border-color:#e8b9ed;color:white}
+.anniv-unlock{margin:32px auto 0;text-align:center;max-width:700px;padding:26px;border:1px solid #f3c5e638;border-radius:22px;background:linear-gradient(135deg,#26172b,#171329);box-shadow:0 15px 50px #0005}
+.anniv-unlock .unlock-star{font-size:27px;color:#ffd4ee;margin-bottom:10px}
+.anniv-unlock h3{font:400 27px Georgia,serif;color:#ffe0f1;margin-bottom:10px}
+.anniv-unlock p{font-size:13px;color:#d4c7dc;line-height:1.8}
+.anniv-unlock[hidden]{display:none}
+.anniv-letter{margin:24px auto 0;max-width:760px;padding:clamp(25px,5vw,48px);border:1px solid #f3c5e638;border-radius:25px;background:linear-gradient(145deg,#201629f5,#100e1cf5);box-shadow:0 25px 80px #0007;animation:annivLetterIn .9s cubic-bezier(.2,.8,.2,1) both}
+.anniv-letter[hidden]{display:none}
+.anniv-letter-mark{text-align:center;color:#ffc7e7;font-size:29px;margin-bottom:16px}
+.anniv-letter h3{text-align:center;font:italic 32px Georgia,serif;color:#ffe0f1;margin-bottom:25px}
+.anniv-letter p{color:#e0d6e6;font-size:14px;line-height:2;margin:0 0 17px}
+.anniv-letter strong{color:#ffd1eb;font-weight:600}
+.anniv-letter .anniv-sign{text-align:right;color:#ffc5e5;font:italic 25px Georgia,serif;margin-top:28px}
+.anniv-final-line{text-align:center!important;font:italic 19px Georgia,serif!important;color:#ffd5ec!important;margin-top:28px!important}
+.anniv-denreze{margin:25px auto 0;padding:23px;border-radius:19px;background:linear-gradient(120deg,#3a1b36aa,#18162cdd);border:1px solid #f2c5e52b;text-align:center}
+.anniv-denreze .duo{font:italic 24px Georgia,serif;color:#ffe1f3;margin-bottom:9px}
+.anniv-denreze p{font-size:13px;color:#e2d4e5;line-height:1.8}
+@keyframes annivLetterIn{from{opacity:0;transform:translateY(24px) scale(.985);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes annivGlow{0%,100%{box-shadow:0 0 14px #eaa5df20}50%{box-shadow:0 0 30px #eaa5df55}}
+.anniv-unlock:not([hidden]){animation:annivGlow 3s ease-in-out infinite}
+@media(max-width:760px){.anniversary-section{padding:78px 15px 85px}.anniv-grid{grid-template-columns:1fr;gap:16px}.anniv-card{padding:22px 18px}.anniversary-intro{margin-bottom:32px}.anniv-puzzle-board{max-width:330px}.anniv-letter p{font-size:13px;line-height:1.9}}
+@media(prefers-reduced-motion:reduce){.anniv-letter,.anniv-unlock:not([hidden]){animation:none!important}.anniv-tile,.word-tile,.anniv-action{transition:none!important}}
+
+
+
+
+/* ============================================================
+   MOON FLOWER — REDISEÑO ROMÁNTICO GLOBAL
+   Decoración en CSS/SVG propio: sin imágenes externas.
+============================================================ */
+:root{
+  --bg:#090713;--pink:#ffc5e7;--purple:#c4b2ff;--blue:#a8e8ff;
+  --white:#fff9ff;--muted:#d0c6dc;--gold:#ffe8b4;
+  --glass:rgba(29,21,43,.72);--line:rgba(255,207,239,.19);
+}
+html{scroll-padding-top:22px;}
+body{
+  background:
+    radial-gradient(ellipse at 16% 13%,rgba(136,91,160,.17),transparent 35%),
+    radial-gradient(ellipse at 88% 32%,rgba(88,105,169,.15),transparent 31%),
+    radial-gradient(ellipse at 45% 82%,rgba(164,92,147,.10),transparent 38%),
+    linear-gradient(180deg,#090713 0%,#0d0a19 44%,#080712 100%);
+  color:#fff8ff;
+}
+body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;}
+body::before{
+  opacity:.38;
+  background-image:radial-gradient(1px 1px at 8% 19%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 76% 14%,#ffd9f1 98%,transparent),radial-gradient(1px 1px at 62% 74%,#d6d0ff 98%,transparent),radial-gradient(1px 1px at 92% 61%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 24% 82%,#ffe6f5 98%,transparent);
+  background-size:310px 280px,420px 390px,350px 330px,470px 410px,390px 350px;
+}
+body::after{background:linear-gradient(90deg,rgba(5,4,13,.16),transparent 18%,transparent 82%,rgba(5,4,13,.2));}
+#stars{z-index:0;opacity:.72;}
+main,footer{z-index:1;}
+section{padding:clamp(78px,9vw,118px) clamp(16px,3vw,28px);isolation:isolate;}
+.container{max-width:960px;}
+section:not(.hero):not(.flower-section):not(.anniversary-section):not(.departure):not(.shark-section):not(.cats-section):not(#secretPage){
+  background:radial-gradient(ellipse at 50% 0%,rgba(184,133,196,.075),transparent 56%);
+}
+section:not(.hero):not(.flower-section):not(.anniversary-section):not(.departure):not(#secretPage)::after{
+  content:"✧　♡　✧";position:absolute;top:22px;left:50%;transform:translateX(-50%);
+  color:rgba(255,199,231,.48);font-size:13px;letter-spacing:7px;pointer-events:none;
+}
+.eyebrow{color:#e7bce5;letter-spacing:4px;font-size:10px;text-shadow:0 0 18px #e8a9e533;}
+h2{letter-spacing:-.8px;text-shadow:0 8px 35px rgba(220,157,224,.12);}
+.gradient{background-image:linear-gradient(105deg,#fffaff 4%,#ffc8e9 38%,#c8c0ff 72%,#b3eaff 100%);}
+.description{color:#d8cfe2;font-size:clamp(1rem,2vw,1.12rem);line-height:2.05;}
+.btn{position:relative;overflow:hidden;border:1px solid rgba(255,220,243,.62);background:linear-gradient(115deg,#9d78c9,#c27db2 58%,#8e91d0);box-shadow:0 12px 35px rgba(180,117,183,.18),inset 0 1px rgba(255,255,255,.25);font-size:13px;letter-spacing:.2px;}
+.btn::before{content:"";position:absolute;top:-100%;left:-40%;width:30%;height:300%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);transition:left .65s;}
+.btn:hover::before{left:120%;}
+.btn-outline{background:rgba(255,255,255,.035);backdrop-filter:blur(9px);}
+.btn:focus-visible,.anniv-action:focus-visible,.cat-sticker:focus-visible{outline:2px solid #ffe1f2;outline-offset:4px;}
+.hero{min-height:100svh;overflow:hidden;padding-top:100px;padding-bottom:90px;background:radial-gradient(ellipse at 50% 43%,rgba(127,86,154,.23),transparent 50%),radial-gradient(ellipse at 50% 95%,rgba(174,121,178,.13),transparent 45%);}
+.hero::before{content:"";position:absolute;width:min(78vw,760px);aspect-ratio:1;border:1px solid rgba(255,211,241,.09);border-radius:50%;left:50%;top:48%;transform:translate(-50%,-50%);box-shadow:0 0 0 28px rgba(255,255,255,.012),0 0 0 70px rgba(255,255,255,.009),inset 0 0 90px rgba(185,136,208,.045);pointer-events:none;}
+.hero::after{content:"✦";position:absolute;top:19%;right:16%;font-size:25px;color:#f5d5f0;text-shadow:0 0 26px #ffc6e8;animation:starDrift 5s ease-in-out infinite;}
+.hero-inner{position:relative;z-index:2;max-width:820px;}
+.moon{width:clamp(82px,10vw,112px);height:clamp(82px,10vw,112px);background:radial-gradient(circle at 34% 30%,#fffef1,#ffe6dc 45%,#d8b8ed 100%);box-shadow:0 0 28px #fff1ce,0 0 80px #dfa8ee66,0 0 0 13px rgba(255,223,244,.035),0 0 0 27px rgba(255,223,244,.02);}
+.moon::after{background:#0d0a1a;}
+.hero h1{font-size:clamp(4.4rem,14vw,9rem);text-shadow:0 0 55px rgba(255,174,224,.23);}
+.hero-sub{max-width:690px;padding:0 16px;color:#e0d5e7;line-height:2.05;}
+.hero-sub .english{display:inline-block;padding:10px 18px;border:1px solid rgba(255,199,231,.13);border-radius:999px;background:rgba(255,255,255,.035);color:#e5d5ff;font-size:.9em;}
+.scroll-hint{color:#d4b8dc;letter-spacing:4px;}
+.quote{position:relative;overflow:hidden;border:1px solid rgba(255,200,233,.2);border-left:1px solid rgba(255,185,223,.5);border-right:1px solid rgba(194,178,255,.5);border-radius:22px;background:linear-gradient(130deg,rgba(255,255,255,.065),rgba(180,146,219,.045));box-shadow:0 18px 60px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.08);}
+.quote::before{content:"“";position:absolute;top:-34px;left:14px;font-size:115px;color:rgba(255,191,225,.08);line-height:1;}
+.flower-section{background:radial-gradient(ellipse at 50% 40%,#12314977,transparent 62%),linear-gradient(180deg,#05070e,#090b19 55%,#080711);}
+.flower-section::before{background:radial-gradient(ellipse at 50% 45%,#244e6844,transparent 65%),radial-gradient(ellipse at 50% 100%,#32204c33,transparent 60%);}
+.flower-grid{gap:clamp(10px,2vw,18px);max-width:790px;}
+.flower-card{border-radius:22px;border:1px solid rgba(180,220,255,.25);box-shadow:0 18px 45px rgba(0,0,0,.35),0 0 25px rgba(112,187,233,.07);}
+.flower-card svg{transition:transform .6s cubic-bezier(.2,.8,.2,1);}
+.flower-card:hover svg{transform:scale(1.035);}
+.flower-caption{bottom:15px;font-size:10px;letter-spacing:4px;text-shadow:0 0 14px #83dfff;}
+.flower-message{padding:16px 20px;border-radius:18px;border:1px solid rgba(164,218,246,.14);background:rgba(255,255,255,.035);}
+.spotify-section{background:radial-gradient(ellipse at 50% 30%,rgba(36,91,62,.18),transparent 65%),linear-gradient(180deg,#080c14,#0b0c16);}
+.spotify-frame{border:1px solid rgba(190,255,219,.18)!important;border-radius:24px!important;box-shadow:0 25px 80px rgba(0,0,0,.34),0 0 45px rgba(29,185,84,.08);}
+.compliment-card,.hug-box,.comments-box,.reze-card,.letter{border:1px solid rgba(255,197,229,.18);background:linear-gradient(145deg,rgba(38,28,53,.82),rgba(16,15,34,.78));box-shadow:0 22px 70px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.06);backdrop-filter:blur(12px);}
+.compliment-card{position:relative;overflow:hidden;border-radius:28px;}
+.compliment-card::before{content:"✧";position:absolute;right:25px;top:5px;font-size:64px;color:rgba(255,211,237,.09);}
+#complimentText{max-width:600px;text-wrap:pretty;}
+.reasons-grid{gap:18px;}
+.reason{position:relative;overflow:hidden;border-radius:22px;padding:28px 26px;border:1px solid rgba(222,195,255,.19);background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(167,143,213,.035));box-shadow:0 15px 45px rgba(0,0,0,.12);}
+.reason::after{content:"✦";position:absolute;right:18px;top:15px;color:rgba(255,206,234,.35);font-size:17px;}
+.reason:hover{transform:translateY(-6px);border-color:rgba(255,190,229,.42);box-shadow:0 20px 50px rgba(0,0,0,.2),0 0 25px rgba(215,147,203,.08);}
+.reason h3{color:#ffdef1;}
+.reze-card{position:relative;overflow:hidden;border-radius:30px;background:radial-gradient(ellipse at 50% 0%,rgba(163,76,135,.26),transparent 60%),linear-gradient(145deg,#1d1428,#0e1222);}
+.reze-card::before,.letter::before{content:"";position:absolute;inset:12px;border:1px solid rgba(255,209,236,.1);border-radius:22px;pointer-events:none;}
+.reze-symbol{border-color:rgba(255,196,228,.55);background:radial-gradient(circle at 35% 25%,#62456d,#28172e);box-shadow:0 0 35px rgba(255,157,215,.18);}
+.letter{position:relative;overflow:hidden;border-radius:28px;background:radial-gradient(ellipse at 50% 0%,rgba(189,139,206,.18),transparent 65%),linear-gradient(140deg,#272039,#111528);}
+.letter-content{max-width:620px;}
+.letter-content p{line-height:2.1;color:#eee4f2;}
+.departure{background:radial-gradient(ellipse at 50% 0%,rgba(90,122,174,.23),transparent 55%),linear-gradient(180deg,#0a0d1b,#11182c 52%,#080b18);}
+.airport-sky{border-radius:25px;box-shadow:0 22px 60px rgba(0,0,0,.28),0 0 35px rgba(150,190,255,.07);}
+.hug-box{border-radius:28px;}
+.comments-section{background:radial-gradient(ellipse at 50% 15%,rgba(139,100,171,.14),transparent 60%),linear-gradient(180deg,rgba(10,8,18,.3),rgba(5,5,12,.55));}
+.comments-box{border-radius:30px;}
+.comment-input,.comment-textarea{border-radius:15px!important;border-color:rgba(255,203,233,.22)!important;background:rgba(8,8,18,.48)!important;}
+.firebase-stat{border-color:rgba(255,197,229,.16);background:rgba(255,255,255,.035);}
+#final{background:radial-gradient(ellipse at 50% 50%,rgba(152,102,174,.2),transparent 62%),linear-gradient(180deg,#0c0917,#171021 60%,#0a0813);}
+#final .description{max-width:710px;}
+.final-heart{filter:drop-shadow(0 0 20px rgba(255,140,194,.38));}
+footer{background:linear-gradient(180deg,#0a0814,#06050c);border-top:1px solid rgba(255,201,232,.13);padding:38px 18px 45px;}
+footer p:first-child{color:#f2d8eb;}
+#secretHint{border-color:rgba(255,185,223,.55);background:rgba(17,10,28,.88);box-shadow:0 10px 35px rgba(0,0,0,.28),0 0 25px rgba(255,145,215,.14);}
+#secretPage{background:radial-gradient(ellipse at 50% 10%,#49264d 0%,transparent 46%),radial-gradient(ellipse at 10% 85%,#182441 0%,transparent 45%),linear-gradient(145deg,#080610,#100c1c);}
+.secret-letter{border-color:rgba(255,190,226,.24);box-shadow:0 24px 80px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.05);}
+
+/* Rompecabezas: piezas con un poco más de profundidad */
+.anniversary-section{background:radial-gradient(ellipse at 50% 8%,rgba(115,63,121,.38),transparent 55%),linear-gradient(180deg,#0c0917,#171024 52%,#090813);}
+.anniv-card{border-color:rgba(255,202,232,.19);background:linear-gradient(145deg,rgba(43,30,57,.93),rgba(15,14,30,.95));box-shadow:0 24px 70px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.07);}
+.anniv-puzzle-board{border-radius:22px;box-shadow:0 18px 45px rgba(0,0,0,.38),0 0 24px rgba(255,180,222,.08);}
+.anniv-tile{border-radius:11px;}
+.anniv-letter{position:relative;overflow:hidden;max-width:820px;padding:clamp(26px,5vw,58px);border:1px solid rgba(255,205,235,.38);border-radius:31px;background:radial-gradient(ellipse at 50% 0%,rgba(190,121,174,.18),transparent 48%),radial-gradient(ellipse at 100% 100%,rgba(122,116,180,.12),transparent 40%),linear-gradient(145deg,#24192e 0%,#171426 52%,#111322 100%);box-shadow:0 30px 95px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.09),0 0 55px rgba(202,129,185,.07);}
+.anniv-letter::before{content:"✧";position:absolute;top:20px;right:28px;color:rgba(255,212,240,.45);font-size:38px;animation:softTwinkle 4s ease-in-out infinite;}
+.anniv-letter::after{content:"";position:absolute;inset:12px;border:1px solid rgba(255,211,237,.1);border-radius:23px;pointer-events:none;}
+.anniv-letter-topline{position:relative;z-index:1;display:flex;justify-content:space-between;gap:10px;padding-bottom:17px;border-bottom:1px solid rgba(255,212,238,.14);color:#c5b1d1;font:9px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;}
+.anniv-letter-mark{position:relative;z-index:1;margin:27px auto 12px;font-size:31px;text-shadow:0 0 24px rgba(255,165,221,.5);}
+.anniv-letter-overline{text-align:center!important;margin:0 0 8px!important;color:#d9b6d6!important;font:10px Arial,sans-serif!important;letter-spacing:3px;text-transform:uppercase;}
+.anniv-letter h3{position:relative;z-index:1;margin:0 0 34px;font-size:clamp(34px,6vw,49px);line-height:1.2;text-shadow:0 5px 28px rgba(255,172,221,.18);}
+.anniv-letter p{position:relative;z-index:1;color:#e9dfea;font-size:clamp(14px,1.6vw,15.5px);line-height:2.15;margin:0 0 21px;text-wrap:pretty;}
+.anniv-letter strong{color:#ffd6ed;text-shadow:0 0 14px rgba(255,178,222,.12);}
+.anniv-denreze{position:relative;z-index:1;margin:31px auto;padding:28px clamp(18px,4vw,35px);border:1px solid rgba(255,194,229,.26);border-radius:23px;background:radial-gradient(ellipse at 50% 0%,rgba(208,118,177,.2),transparent 65%),linear-gradient(120deg,rgba(59,28,56,.76),rgba(24,22,45,.88));box-shadow:inset 0 1px rgba(255,255,255,.07),0 12px 40px rgba(0,0,0,.18);}
+.anniv-denreze .duo{font-size:clamp(25px,4vw,34px);margin-bottom:12px;color:#ffe4f3;}
+.anniv-denreze .duo span{color:#db9bc8;padding:0 5px;}
+.anniv-denreze p{font-size:14px;line-height:1.95;margin-bottom:0;}
+.denreze-sparkles{text-align:center;margin-top:16px;color:#f6cde5;letter-spacing:7px;font-size:13px;}
+.anniv-letter-lastline{position:relative;z-index:1;margin:34px auto 20px;padding:23px 18px;border-top:1px solid rgba(255,199,231,.18);border-bottom:1px solid rgba(255,199,231,.18);color:#ffe0f2;text-align:center;font:italic clamp(19px,3vw,24px)/1.7 Georgia,serif;}
+.anniv-letter .anniv-sign{margin-top:32px;text-align:right;color:#f5c5e3;font-size:clamp(23px,4vw,29px);line-height:1.55;}
+.anniv-sign span{color:#ffe4f4;}
+.anniv-letter-footer{position:relative;z-index:1;display:flex;justify-content:center;gap:17px;margin-top:32px;padding-top:18px;border-top:1px solid rgba(255,212,238,.12);color:#a99ab7;font:9px Arial,sans-serif;letter-spacing:2.5px;text-transform:uppercase;}
+.anniv-letter-footer span:nth-child(2){color:#ffc9e6;}
+
+/* Atmósfera: progreso y retorno */
+.site-progress{position:fixed;z-index:10000;top:0;left:0;width:100%;height:3px;background:rgba(255,255,255,.035);pointer-events:none;}
+.site-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#a99aff,#ffb6df,#a8eaff);box-shadow:0 0 13px #ffc2e9;}
+.back-to-top{position:fixed;z-index:9996;left:17px;bottom:18px;width:43px;height:43px;border-radius:50%;border:1px solid rgba(255,205,235,.35);background:rgba(20,14,31,.85);color:#ffe4f4;font-size:20px;box-shadow:0 9px 28px rgba(0,0,0,.26);backdrop-filter:blur(12px);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:.3s;}
+.back-to-top.visible{opacity:1;visibility:visible;transform:translateY(0);}
+.back-to-top:hover{border-color:#ffc8e7;box-shadow:0 0 25px rgba(255,174,219,.22);}
+@keyframes starDrift{0%,100%{transform:translateY(0) rotate(0);opacity:.55;}50%{transform:translateY(-12px) rotate(18deg);opacity:1;}}
+@keyframes softTwinkle{0%,100%{transform:rotate(0) scale(.9);opacity:.5;}50%{transform:rotate(24deg) scale(1.1);opacity:1;}}
+
+/* SIR TIBURCIO — mini piscina con animación y chapuzón */
+.shark-section{overflow:hidden;background:radial-gradient(ellipse at 50% 42%,rgba(61,111,144,.21),transparent 53%),linear-gradient(180deg,#0b101e,#10172a 55%,#090b18);}
+.shark-section::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;left:-220px;top:10%;background:rgba(119,126,212,.08);filter:blur(65px);pointer-events:none;}
+.shark-container{position:relative;z-index:1;}
+.shark-intro{max-width:680px;margin-bottom:15px;}
+.shark-scene{position:relative;width:min(100%,590px);height:390px;margin:8px auto 0;isolation:isolate;}
+.shark-moonlight{position:absolute;width:250px;height:250px;left:50%;top:18px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(190,192,255,.22),rgba(166,195,255,.05) 54%,transparent 72%);filter:blur(4px);}
+.shark-figure{position:absolute;z-index:3;width:min(78%,390px);height:auto;left:50%;top:5px;transform:translateX(-50%);overflow:visible;filter:drop-shadow(0 13px 18px rgba(0,0,0,.25));animation:sharkBob 3.2s ease-in-out infinite;transform-origin:50% 82%;}
+.shark-tail{transform-origin:67px 117px;animation:tailSwish 1.25s ease-in-out infinite;}
+.shark-fin-side{transform-origin:260px 180px;animation:finWiggle 2.8s ease-in-out infinite;}
+.shark-gills{animation:gillBreath 2.5s ease-in-out infinite;}
+.shark-blush{animation:sharkBlush 4.2s ease-in-out infinite;}
+.bath-tub{position:absolute;z-index:2;left:7%;right:7%;bottom:22px;height:188px;border-radius:0 0 48% 48% / 0 0 25% 25%;background:linear-gradient(180deg,#b9c4df 0%,#737f9f 24%,#303d5c 70%,#202942 100%);box-shadow:0 24px 45px rgba(0,0,0,.34),inset 0 -10px 24px rgba(8,13,29,.4);clip-path:polygon(0 0,100% 0,93% 84%,82% 100%,18% 100%,7% 84%);}
+.bath-tub::before{content:"";position:absolute;inset:0 0 auto;height:42px;background:linear-gradient(180deg,#f1efff,#9da9c8);opacity:.8;}
+.bath-water{position:absolute;z-index:4;left:11%;right:11%;top:222px;height:104px;border-radius:50% / 28%;overflow:hidden;background:linear-gradient(180deg,rgba(117,193,222,.92),rgba(44,112,153,.94) 60%,rgba(35,76,119,.98));border:2px solid rgba(221,246,255,.65);box-shadow:inset 0 9px 19px rgba(236,252,255,.25),0 0 24px rgba(93,186,221,.18);}
+.bath-water::before{content:"";position:absolute;left:-3%;top:-26px;width:106%;height:58px;border-radius:50%;border-top:5px solid rgba(224,248,255,.8);background:linear-gradient(180deg,rgba(195,237,248,.47),rgba(103,183,211,.12));}
+.bath-water::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(168deg,transparent 0 16px,rgba(228,250,255,.08) 17px 19px,transparent 20px 33px);animation:waterFlow 5s linear infinite;}
+.water-ripple{position:absolute;z-index:2;left:50%;top:9px;width:120px;height:25px;transform:translateX(-50%);border:2px solid rgba(241,255,255,.55);border-radius:50%;animation:ripplePulse 2.7s ease-out infinite;}
+.ripple-two{width:185px;top:24px;animation-delay:1.2s;opacity:.65;}
+.water-shine{position:absolute;z-index:2;left:18%;top:48%;width:64px;height:4px;border-radius:99px;background:rgba(255,255,255,.42);transform:rotate(-9deg);box-shadow:90px 25px 0 rgba(255,255,255,.18),190px -5px 0 rgba(255,255,255,.2);}
+.bath-rim{position:absolute;z-index:5;left:7%;right:7%;top:204px;height:75px;border:9px solid #e2e6f4;border-bottom-color:#8e9cb9;border-radius:50%;background:linear-gradient(180deg,rgba(241,244,255,.4),rgba(122,147,181,.23));box-shadow:0 7px 14px rgba(0,0,0,.24),inset 0 4px 9px rgba(255,255,255,.42);pointer-events:none;}
+.bath-tub-front{position:absolute;left:9%;right:9%;bottom:8px;height:32px;border-radius:50%;background:rgba(17,25,48,.32);filter:blur(10px);}
+.bath-duck{position:absolute;z-index:6;right:13%;bottom:85px;font-size:38px;filter:drop-shadow(0 6px 5px rgba(0,0,0,.25));animation:duckBob 2s ease-in-out infinite;}
+.shark-caption{position:absolute;z-index:7;left:50%;bottom:0;transform:translateX(-50%);width:max-content;max-width:90%;display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 19px;border:1px solid rgba(223,230,255,.17);border-radius:18px;background:rgba(13,18,33,.76);backdrop-filter:blur(10px);box-shadow:0 12px 35px rgba(0,0,0,.2);}
+.shark-caption span{color:#f2e8ff;font:italic 18px Georgia,serif;}
+.shark-caption small{color:#b9c6dc;font:9px Arial,sans-serif;letter-spacing:1.2px;text-transform:uppercase;}
+.shark-bubbles{position:absolute;z-index:6;bottom:105px;width:12px;height:12px;border:2px solid rgba(192,235,255,.75);border-radius:50%;opacity:.7;animation:bubbleRise 4s ease-in infinite;}
+.bubble-a{left:17%;}.bubble-b{left:27%;width:8px;height:8px;animation-delay:1.2s;}.bubble-c{right:22%;width:10px;height:10px;animation-delay:2.1s;}
+.shark-message{max-width:630px;margin:12px auto 18px;padding:18px 22px;border:1px solid rgba(177,219,248,.2);border-radius:20px;background:linear-gradient(110deg,rgba(65,95,139,.19),rgba(159,121,181,.13));color:#e9e9ff;font:italic clamp(16px,2.7vw,20px)/1.8 Georgia,serif;box-shadow:0 12px 38px rgba(0,0,0,.16);}
+.shark-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;}
+.shark-footnote{margin:16px auto 0;color:#9eaec8;font:10px/1.8 Arial,sans-serif;letter-spacing:.6px;}
+.shark-scene.is-splashing .shark-figure{animation:sharkBigPeek 1.1s cubic-bezier(.2,.8,.25,1) 2;}
+.shark-scene.is-splashing .bath-water{animation:waterSplash .8s ease-in-out 2;}
+.shark-scene.is-splashing .bath-duck{animation:duckSplash .7s ease-in-out 3;}
+@keyframes sharkBob{0%,100%{transform:translate(-50%,0) rotate(-1deg);}48%{transform:translate(-50%,-13px) rotate(1.6deg);}72%{transform:translate(-50%,-5px) rotate(-.5deg);}}
+@keyframes sharkBigPeek{0%,100%{transform:translate(-50%,0) rotate(0);}35%{transform:translate(-50%,-24px) rotate(-3deg);}68%{transform:translate(-50%,-7px) rotate(3deg);}}
+@keyframes tailSwish{0%,100%{transform:rotate(-9deg);}50%{transform:rotate(12deg);}}
+@keyframes finWiggle{0%,100%{transform:rotate(0);}50%{transform:rotate(-8deg);}}
+@keyframes gillBreath{0%,100%{opacity:.72;}50%{opacity:1;}}
+@keyframes sharkBlush{0%,70%,100%{opacity:.4;}78%,90%{opacity:1;}}
+@keyframes waterFlow{from{transform:translateX(-14px);}to{transform:translateX(18px);}}
+@keyframes ripplePulse{0%{transform:translateX(-50%) scale(.65);opacity:.75;}100%{transform:translateX(-50%) scale(1.55);opacity:0;}}
+@keyframes bubbleRise{0%{transform:translateY(0) scale(.6);opacity:0;}18%{opacity:.8;}100%{transform:translateY(-165px) scale(1.25);opacity:0;}}
+@keyframes duckBob{0%,100%{transform:rotate(-5deg) translateY(0);}50%{transform:rotate(6deg) translateY(-8px);}}
+@keyframes duckSplash{0%,100%{transform:rotate(-5deg) translateY(0);}50%{transform:rotate(19deg) translateY(-24px);}}
+@keyframes waterSplash{0%,100%{transform:scaleY(1);}40%{transform:scaleY(.83) translateY(5px);}70%{transform:scaleY(1.08) translateY(-5px);}}
+
+/* Gatitos sticker: reacciones al pat pat pat */
+.cats-section{overflow:hidden;background:radial-gradient(ellipse at 50% 42%,rgba(132,86,146,.2),transparent 58%),linear-gradient(180deg,#100c1c,#171023 55%,#0b0916);}
+.cats-section::before{content:"";position:absolute;right:-170px;top:12%;width:360px;height:360px;border-radius:50%;background:rgba(216,139,189,.08);filter:blur(70px);pointer-events:none;}
+.cat-sticker-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:900px;margin:42px auto 25px;}
+.cat-sticker{--cat-fur:#e89d62;--cat-outline:#fff0df;position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;padding:20px 15px 18px;border:1px solid rgba(255,212,238,.2);border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025));color:#fff4fb;cursor:pointer;box-shadow:0 19px 50px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.07);transition:transform .28s,border-color .28s,background .28s,box-shadow .28s;touch-action:manipulation;}
+.cat-sticker:hover{transform:translateY(-8px) rotate(-1deg);border-color:rgba(255,199,230,.5);box-shadow:0 24px 55px rgba(0,0,0,.3),0 0 25px rgba(227,143,198,.1);}
+.cat-cream{--cat-fur:#efe0c5;--cat-outline:#fff7e9;}
+.cat-gray{--cat-fur:#8991a8;--cat-outline:#e7eaff;}
+.cat-orange{--cat-fur:#eaa16b;--cat-outline:#fff0df;}
+.cat-sticker-tape{position:absolute;top:-10px;left:50%;transform:translateX(-50%) rotate(-7deg);width:45px;height:19px;display:grid;place-items:center;color:#ffdaf0;background:rgba(249,210,235,.3);border:1px solid rgba(255,235,247,.32);border-radius:5px;backdrop-filter:blur(5px);}
+.cat-art{width:min(100%,205px);height:auto;overflow:visible;margin:4px auto 10px;filter:drop-shadow(0 0 0 #fff) drop-shadow(2px 3px 0 rgba(255,255,255,.9)) drop-shadow(-2px -2px 0 rgba(255,255,255,.85)) drop-shadow(0 10px 9px rgba(0,0,0,.2));animation:catIdle 3.8s ease-in-out infinite;transform-origin:50% 95%;}
+.cat-sticker:nth-child(2) .cat-art{animation-delay:-1.2s;}.cat-sticker:nth-child(3) .cat-art{animation-delay:-2.1s;}
+.cat-tail{transform-origin:140px 119px;animation:catTail 2s ease-in-out infinite;}
+.cat-sticker:nth-child(2) .cat-tail{animation-delay:-.7s;}.cat-sticker:nth-child(3) .cat-tail{animation-delay:-1.2s;}
+.cat-name{color:#ffe1f2;font:italic 21px Georgia,serif;margin-top:1px;}
+.cat-caption{margin-top:6px;color:#c9bdd4;font:11px Arial,sans-serif;line-height:1.5;}
+.cat-pat-label{display:inline-flex;align-items:center;gap:6px;margin-top:15px;padding:8px 13px;border:1px solid rgba(255,193,228,.21);border-radius:999px;color:#f5cfe7;background:rgba(255,255,255,.04);font:10px Arial,sans-serif;letter-spacing:1px;}
+.cat-sticker.is-patting{animation:catPatPop .5s ease-in-out;}
+.cat-sticker.is-patting .cat-art{animation:catPurr .55s ease-in-out 2;}
+.cat-sticker.is-patting .cat-tail{animation:catHappyTail .4s ease-in-out 4;}
+.cat-interaction-panel{max-width:710px;margin:30px auto 0;padding:23px 22px;border:1px solid rgba(255,199,231,.2);border-radius:24px;background:linear-gradient(120deg,rgba(255,255,255,.065),rgba(190,144,214,.07));box-shadow:0 16px 45px rgba(0,0,0,.18);}
+.cat-paw-counter{font-size:26px;filter:drop-shadow(0 0 10px rgba(255,188,224,.3));}
+#catPetMessage{min-height:31px;margin:8px auto 12px;color:#f1ddec;font-size:14px;line-height:1.8;}
+.cat-pet-count{display:flex;justify-content:center;align-items:baseline;gap:8px;color:#c9bbd3;font:10px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;}
+.cat-pet-count strong{color:#ffcae7;font:italic 28px Georgia,serif;}
+.cat-interaction-panel .btn{margin-top:17px;}
+.cat-heart-pop{position:absolute;z-index:20;left:50%;top:38%;pointer-events:none;color:#ffd0e9;font-size:23px;text-shadow:0 0 16px #ff9ed4;animation:catHeartUp 1s ease-out forwards;}
+.cat-paw-pop{position:absolute;z-index:20;left:50%;top:60%;pointer-events:none;font-size:18px;animation:catPawFloat 1s ease-out forwards;}
+@keyframes catIdle{0%,100%{transform:translateY(0) rotate(0);}50%{transform:translateY(-5px) rotate(1deg);}}
+@keyframes catTail{0%,100%{transform:rotate(-5deg);}50%{transform:rotate(10deg);}}
+@keyframes catPatPop{0%,100%{transform:scale(1) rotate(0);}28%{transform:scale(.95) rotate(2deg);}58%{transform:scale(1.04) rotate(-2deg);}}
+@keyframes catPurr{0%,100%{transform:translateY(0) scale(1);}25%{transform:translateY(4px) scale(1.03,.96);}55%{transform:translateY(-5px) scale(.98,1.04);}75%{transform:translateY(2px) scale(1.02,.98);}}
+@keyframes catHappyTail{0%,100%{transform:rotate(-8deg);}50%{transform:rotate(25deg);}}
+@keyframes catHeartUp{0%{opacity:0;transform:translate(-50%,0) scale(.4) rotate(-15deg);}20%{opacity:1;}100%{opacity:0;transform:translate(calc(-50% + 28px),-65px) scale(1.4) rotate(18deg);}}
+@keyframes catPawFloat{0%{opacity:0;transform:translate(-50%,8px) scale(.5) rotate(-15deg);}25%{opacity:1;}100%{opacity:0;transform:translate(calc(-50% - 18px),-48px) scale(1.2) rotate(15deg);}}
+
+@media(max-width:760px){
+  .cat-sticker-grid{grid-template-columns:1fr;max-width:360px;gap:16px;}
+  .cat-sticker{padding:18px 18px 16px;min-height:250px;}
+  .cat-art{width:190px;}
+  .shark-scene{height:340px;}
+  .shark-figure{width:min(84%,360px);top:10px;}
+  .bath-tub{height:160px;bottom:24px;}
+  .bath-water{top:207px;height:86px;}
+  .bath-rim{top:190px;height:65px;}
+  .bath-duck{bottom:78px;right:12%;font-size:31px;}
+  .shark-caption{bottom:0;}
+  .anniv-letter-topline{font-size:8px;letter-spacing:1px;}
+}
+@media(max-width:430px){
+  .hero h1{letter-spacing:-2px;}
+  .hero-sub .english{border-radius:17px;}
+  .shark-scene{height:305px;}
+  .shark-figure{width:92%;top:17px;}
+  .bath-water{top:192px;height:78px;}
+  .bath-rim{top:177px;height:58px;border-width:7px;}
+  .bath-tub{height:145px;}
+  .bath-duck{font-size:27px;bottom:68px;}
+  .shark-bubbles{bottom:88px;}
+  .anniv-letter{padding:22px 19px;}
+  .anniv-letter p{font-size:13px;line-height:1.95;}
+  .anniv-letter-topline span:nth-child(2){display:none;}
+  #secretHint{bottom:12px;right:12px;padding:10px 13px;font-size:10px;}
+  .back-to-top{left:12px;bottom:13px;width:39px;height:39px;}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
+}
+
+
+.shark-message-pop{animation:sharkTextPop .45s ease both;}
+.splash-drop{position:absolute;z-index:8;width:8px;height:13px;border-radius:70% 30% 65% 35%;background:linear-gradient(180deg,#e9fbff,#76cde9);box-shadow:0 0 9px #a2eaff;pointer-events:none;animation:splashFly .9s ease-out forwards;}
+@keyframes splashFly{0%{opacity:0;transform:translate(0,0) scale(.5) rotate(0);}15%{opacity:1;}100%{opacity:0;transform:translate(var(--drop-x),var(--drop-y)) scale(.25) rotate(120deg);}}
+@keyframes sharkTextPop{from{opacity:.3;transform:translateY(8px) scale(.985);}to{opacity:1;transform:translateY(0) scale(1);}}
+
+
+@media(max-width:600px){
+  /* El acceso secreto sigue disponible, pero ya no tapa la carta en pantallas pequeñas. */
+  #secretHint{right:12px!important;bottom:12px!important;width:42px;height:42px;max-width:none;padding:0!important;display:grid;place-items:center;font-size:0!important;line-height:0;}
+  #secretHint::after{content:"✦";display:block;color:#ffe2f3;font:19px/1 Georgia,serif;text-shadow:0 0 15px rgba(255,176,222,.7);}
+  .back-to-top{display:none;}
+  .shark-actions{gap:7px;}
+  .shark-actions .btn{padding:12px 14px;font-size:11px;margin:5px 1px;}
+  .shark-section .eyebrow,.cats-section .eyebrow{letter-spacing:2.8px;font-size:9px;}
+}
+
 </style>
 </head>
 
 <body>
 
+<div class="site-progress" id="siteProgress" aria-hidden="true"><span id="siteProgressFill"></span></div>
+<button class="back-to-top" id="backToTop" type="button" aria-label="Volver al inicio" title="Volver al inicio">↑</button>
 <canvas id="stars" aria-hidden="true"></canvas>
 
 <main>
@@ -1409,6 +1732,71 @@ footer span {
             </a>
         </div>
     </div>
+</section>
+
+<!-- TWO MONTHS — EXPERIENCIA DE ANIVERSARIO -->
+<section class="anniversary-section reveal" id="twoMonths">
+  <div class="anniversary-wrap">
+    <p class="anniversary-kicker">December 3 · Our second month</p>
+    <h2 class="anniversary-title gradient">Two months, <i>one universe</i> ♡</h2>
+    <p class="anniversary-intro">
+      Nati, preparé dos pequeños retos para ti. No tienes que resolverlos rápido;
+      quiero que disfrutes cada parte. Al final hay algo que llevo un ratito queriendo decirte.
+      <br><em>Take your time, my favorite girl.</em>
+    </p>
+
+    <div class="anniv-grid">
+      <article class="anniv-card">
+        <div class="anniv-card-top"><span>✦</span> Puzzle 01 · The picture</div>
+        <h3>Un pequeño universo</h3>
+        <p>Desliza las piezas hasta reconstruir la ilustración. Toca una pieza junto al espacio vacío para moverla. También puedes usar las flechas del teclado.</p>
+        <div class="anniv-puzzle-board" id="annivPicturePuzzle" role="group" aria-label="Rompecabezas de una ilustración, cuadrícula de tres por tres"></div>
+        <p class="anniv-help">3 × 3 · Toca las piezas que estén junto al espacio vacío</p>
+        <p class="anniv-status" id="picturePuzzleStatus" aria-live="polite">Cada pieza tiene su lugar. Igual que tú en esta pequeña historia.</p>
+        <div class="anniv-controls"><button class="anniv-action" id="shufflePicturePuzzle" type="button">Revolver otra vez ↻</button></div>
+      </article>
+
+      <article class="anniv-card">
+        <div class="anniv-card-top"><span>♡</span> Puzzle 02 · The words</div>
+        <h3>Una frase para ti</h3>
+        <p>Estas palabras se desordenaron. Toca dos tarjetas para intercambiarlas y poner la frase en su orden correcto.</p>
+        <div class="anniv-word-board" id="annivWordPuzzle" aria-label="Tarjetas de palabras para ordenar"></div>
+        <p class="anniv-help">Selecciona una palabra y después otra para cambiar sus lugares.</p>
+        <p class="anniv-status" id="wordPuzzleStatus" aria-live="polite">Pista: empieza con «Que mi silencio...»</p>
+        <div class="anniv-controls"><button class="anniv-action" id="shuffleWordPuzzle" type="button">Volver a mezclar ↻</button></div>
+      </article>
+    </div>
+
+    <div class="anniv-unlock" id="annivUnlock" hidden>
+      <div class="unlock-star">✧ ♡ ✧</div>
+      <h3>Lo lograste, mi Nati.</h3>
+      <p>Reconstruiste la imagen y encontraste el orden de mis palabras. Ahora sí… hay una carta que solo podía ser para ti.</p>
+      <div class="anniv-controls"><button class="anniv-action primary" id="openAnnivLetter" type="button">Abrir mi carta ♡</button></div>
+    </div>
+
+    <article class="anniv-letter" id="annivLetter" hidden>
+      <div class="anniv-letter-topline"><span>03 · XII</span><span>Un recuerdo para guardar</span><span>♡</span></div>
+      <div class="anniv-letter-mark" aria-hidden="true">♡ ✧ ♡</div>
+      <p class="anniv-letter-overline">A ti, que llegaste sin hacer ruido</p>
+      <h3>Para ti, Natalia</h3>
+      <p>Felices dos meses, mi Nati. Ayer cumplimos dos meses juntos y me quedé pensando en lo curioso que es el tiempo: cuando lo digo parece poquito, pero cuando recuerdo todo lo que me has hecho sentir, se vuelve un montón. Ya hay conversaciones, risas, ocurrencias y pequeños momentos tuyos que guardo con un cariño enorme.</p>
+      <p>Quiero que sepas algo desde el principio: <strong>eres tú, y siempre tú.</strong> No porque tengas que ser perfecta, ni porque tengas que estar de buen humor todos los días, ni porque debas convertirte en alguien diferente. Me gusta que seas tú, con tu forma de hablar, tus ideas, tus gustos, tus días tranquilos y hasta esas pequeñas cosas que quizá ni notas de ti misma.</p>
+      <p>Me gusta pensar que algunas personas llegan sin anunciarse. No hacen una entrada de película; simplemente aparecen, empiezan a formar parte de tus días y, cuando te das cuenta, ya tienen un lugar muy especial. Así llegaste tú a mi corazón. Como Yuji encontró a Nobara: sin que yo tuviera un plan para que pasara, pero con esa naturalidad que hace que después todo parezca tener sentido.</p>
+      <div class="anniv-denreze">
+        <div class="duo">Denji Boy <span>×</span> Reze Girl</div>
+        <p>Y sí, también tuve mi momento Denji cuando te vi por primera vez. No sabía todo lo que vendría después, pero hubo algo de ti que se me quedó dando vueltas en la cabeza. Tú eres mi Reze Girl y yo soy tu Denji Boy. No es una comparación perfecta; es nuestra pequeña referencia, y por eso me gusta tanto. ♡</p>
+        <div class="denreze-sparkles" aria-hidden="true">✦　♡　✦</div>
+      </div>
+      <p>Hay detalles tuyos que se me quedan más tiempo del que imaginas. Tu risa, por ejemplo. A veces recuerdo cómo te reíste por alguna tontería y me vuelve a dar la misma alegría. Me gusta descubrir cosas nuevas de ti, escucharte hablar de lo que te importa y conocer esas partes de tu mundo que poco a poco me vas compartiendo. No necesito que hagas algo extraordinario para que un momento contigo se vuelva especial.</p>
+      <p>Y quiero dejarte esta frase, porque de verdad significa mucho para mí: <strong>«Que mi silencio no te haga pensar que me olvidé de ti».</strong> Puede que a veces esté ocupado, distraído o que no encuentre las palabras en el momento, pero eso no cambia el cariño que te tengo. No siempre voy a saber escribir el mensaje más bonito; aun así, quiero que mis acciones te recuerden que me importas y que me gusta estar presente en tu vida.</p>
+      <p>Desde que entraste en mi vida hay cosas cotidianas que ahora me recuerdan a ti. Una canción, una frase, una flor bonita o cualquier detalle que me hace pensar: «esto le gustaría a Nati». <strong>Mi mundo se hizo un poquito más bonito cuando llegaste</strong>, no porque todo dependa de ti, sino porque compartir una parte de él contigo se ha vuelto algo que valoro muchísimo.</p>
+      <p>No quiero que estos dos meses sean solamente una fecha bonita en el calendario. Quiero que sean un capítulo que recordemos por las risas, la confianza, las conversaciones largas, las bromas que solo nosotros entendemos y la tranquilidad de poder ser nosotros mismos. Quiero seguir conociéndote, escucharte, celebrar tus logros y acompañarte también en los días que no salgan como esperabas.</p>
+      <p>Gracias por estos dos meses, por dejarme acercarme a tu mundo y por ser esa persona que llegó sin que yo lo planeara y terminó significando tanto. No sé escribir en una sola carta todo lo que siento, pero sí puedo decirte algo con toda sinceridad: me alegra muchísimo que nuestros caminos se hayan encontrado.</p>
+      <div class="anniv-letter-lastline">Eres tú, Nati. Hoy, en este capítulo, y en cada recuerdo bonito que todavía nos falta crear. ♡</div>
+      <p class="anniv-sign">Con todo mi cariño,<br><span>Tu Denji Boy.</span> ♡</p>
+      <div class="anniv-letter-footer" aria-hidden="true"><span>hecho con cariño</span><span>✦</span><span>solo para ti</span></div>
+    </article>
+  </div>
 </section>
 
 <!-- PIROPOS -->
@@ -1776,6 +2164,130 @@ footer span {
             </p>
         </div>
     </div>
+</section>
+
+<!-- EL CABALLERO DEL CHAPUZÓN -->
+<section class="shark-section reveal" id="sirTiburon">
+  <div class="container shark-container">
+    <p class="eyebrow">A very special guest from the ocean</p>
+    <h2 class="gradient">Un caballero llegó a verte</h2>
+    <p class="description shark-intro">Nati, te presento a Sir Tiburcio. Vino muy elegante, porque al parecer hasta para darse un baño hay que tener clase. Solo quería pasar a dejarte un piropo y quedarse un ratito en su bañera.</p>
+
+    <div class="shark-scene" id="sharkScene">
+      <div class="shark-moonlight" aria-hidden="true"></div>
+      <div class="shark-bubbles bubble-a" aria-hidden="true"></div>
+      <div class="shark-bubbles bubble-b" aria-hidden="true"></div>
+      <div class="shark-bubbles bubble-c" aria-hidden="true"></div>
+      <svg class="shark-figure" viewBox="0 0 340 300" role="img" aria-label="Un tiburón gris con traje oscuro y corbatín rosa, asomándose desde una bañera">
+        <defs>
+          <linearGradient id="sharkSkin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f2fa"/><stop offset=".52" stop-color="#aeb4c9"/><stop offset="1" stop-color="#717d9e"/></linearGradient>
+          <linearGradient id="sharkSuit" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#29324c"/><stop offset="1" stop-color="#101629"/></linearGradient>
+          <linearGradient id="sharkTie" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffc8e7"/><stop offset="1" stop-color="#b66da9"/></linearGradient>
+          <filter id="sharkGlow"><feGaussianBlur stdDeviation="4"/></filter>
+        </defs>
+        <g class="shark-tail"><path d="M66 115 Q21 83 20 49 Q55 67 83 91 Q65 104 66 115Z" fill="#7785a3" stroke="#d5d9e8" stroke-width="3"/><path d="M65 115 Q32 130 17 162 Q57 150 83 132Z" fill="#7785a3" stroke="#d5d9e8" stroke-width="3"/></g>
+        <path class="shark-dorsal" d="M117 76 Q127 20 172 14 Q164 55 189 81Z" fill="#77839f" stroke="#dfe2ef" stroke-width="4"/>
+        <path class="shark-body-suit" d="M76 145 Q112 122 165 132 Q225 123 270 159 L286 270 L61 270Z" fill="url(#sharkSuit)" stroke="#63708d" stroke-width="3"/>
+        <path d="M126 144 L164 194 L142 264 L104 162Z" fill="#dce0ec" opacity=".94"/>
+        <path d="M205 143 L166 194 L191 264 L231 160Z" fill="#dce0ec" opacity=".94"/>
+        <path d="M145 155 L166 188 L185 155 L174 235 L160 235Z" fill="url(#sharkTie)" stroke="#ffe0f2" stroke-width="2"/>
+        <path d="M148 149 L165 158 L182 149 L177 166 L165 174 L153 166Z" fill="#f3a7d0" stroke="#ffe3f3" stroke-width="2"/>
+        <path class="shark-fin-side" d="M254 168 Q299 151 312 186 Q282 196 262 207Z" fill="#7e8aa7" stroke="#dbe0ec" stroke-width="3"/>
+        <path class="shark-head" d="M45 117 Q61 61 124 46 Q197 27 253 69 Q279 88 299 119 Q279 142 244 151 Q221 159 191 152 Q139 174 91 151 Q61 140 45 117Z" fill="url(#sharkSkin)" stroke="#edf0fb" stroke-width="4"/>
+        <path d="M71 105 Q108 53 178 55 Q235 57 274 101 Q226 83 190 91 Q121 107 71 105Z" fill="#ffffff" opacity=".22"/>
+        <g class="shark-gills" stroke="#69758f" stroke-width="4" stroke-linecap="round" fill="none"><path d="M145 104 Q137 119 143 136"/><path d="M157 101 Q149 119 155 139"/><path d="M169 101 Q163 120 168 140"/></g>
+        <ellipse cx="229" cy="91" rx="10" ry="12" fill="#172039"/><circle cx="232" cy="87" r="3.5" fill="#fff"/>
+        <path d="M272 117 Q244 130 216 120" fill="none" stroke="#3d405a" stroke-width="4" stroke-linecap="round"/>
+        <path d="M225 122 L232 133 L239 124 L246 131 L252 121" fill="#fff9ff" stroke="#fff" stroke-width="1"/>
+        <path d="M71 85 Q87 70 104 72" fill="none" stroke="#fff" stroke-width="5" opacity=".35" stroke-linecap="round"/>
+        <g class="shark-blush"><ellipse cx="198" cy="120" rx="10" ry="5" fill="#ee9fba" opacity=".5"/></g>
+      </svg>
+      <div class="bath-water" aria-hidden="true"><span class="water-ripple ripple-one"></span><span class="water-ripple ripple-two"></span><span class="water-shine"></span></div>
+      <div class="bath-tub"><div class="bath-tub-front"></div></div>
+      <div class="bath-rim" aria-hidden="true"></div>
+      <div class="bath-duck" aria-hidden="true">🦆</div>
+      <div class="shark-caption"><span>Sir Tiburcio</span><small>especialista en chapuzones y cumplidos</small></div>
+    </div>
+
+    <div class="shark-message" id="sharkMessage" aria-live="polite">«Nati, no soy biólogo marino, pero puedo confirmar que eres una joyita del océano». ♡</div>
+    <div class="shark-actions">
+      <button class="btn" id="sharkSplashButton" type="button">¡Chapuzón, Tiburcio! 💦</button>
+      <button class="btn btn-outline" id="sharkComplimentButton" type="button">Otro piropo</button>
+    </div>
+    <p class="shark-footnote">El señor tiburón solicita que no juzgues su corbatín. Se lo puso especialmente para ti.</p>
+  </div>
+</section>
+
+<!-- CLUB DE PAT PAT PAT -->
+<section class="cats-section reveal" id="gatitos">
+  <div class="container">
+    <p class="eyebrow">Tiny paws, endless affection</p>
+    <h2 class="gradient">La estación de pat pat pat</h2>
+    <p class="description">Aquí hay tres michis que llegaron a trabajar de stickers. Su única tarea es recibir cariñitos de Nati. Toca cualquiera para acariciarlo; son un poco dramáticos, pero todos aceptan amor.</p>
+
+    <div class="cat-sticker-grid">
+      <button class="cat-sticker cat-orange" type="button" data-cat="Michi Dramático" aria-label="Acariciar al Michi Dramático">
+        <span class="cat-sticker-tape" aria-hidden="true">♡</span>
+        <svg class="cat-art" viewBox="0 0 180 160" role="img" aria-label="Gatito naranja de ojos grandes">
+          <path class="cat-tail" d="M132 122 Q169 116 153 81 Q147 67 136 78" fill="none" stroke="var(--cat-fur)" stroke-width="15" stroke-linecap="round"/>
+          <ellipse cx="91" cy="119" rx="53" ry="31" fill="var(--cat-fur)"/>
+          <path d="M45 70 L39 25 Q59 34 72 49 Q91 42 109 48 L139 24 L134 78 Q131 111 89 115 Q47 111 45 70Z" fill="var(--cat-fur)" stroke="var(--cat-outline)" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M47 42 L42 29 L63 50 M119 48 L135 29 L130 57" fill="none" stroke="#f9c9a1" stroke-width="5" stroke-linecap="round"/>
+          <ellipse class="cat-eye" cx="70" cy="75" rx="8" ry="12" fill="#30263a"/><ellipse class="cat-eye" cx="110" cy="75" rx="8" ry="12" fill="#30263a"/>
+          <circle cx="73" cy="71" r="2.7" fill="#fff"/><circle cx="113" cy="71" r="2.7" fill="#fff"/>
+          <path d="M86 91 Q90 86 94 91 Q90 98 86 91Z" fill="#9b5670"/><path d="M90 96 Q83 104 77 98 M90 96 Q97 104 103 98" fill="none" stroke="#55394b" stroke-width="2.3" stroke-linecap="round"/>
+          <path d="M65 91 L36 87 M65 98 L34 101 M115 91 L145 87 M115 98 L146 102" stroke="#fff1df" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="59" cy="91" rx="7" ry="4" fill="#f29ca4" opacity=".65"/><ellipse cx="121" cy="91" rx="7" ry="4" fill="#f29ca4" opacity=".65"/>
+          <path d="M65 120 Q90 133 116 120" fill="none" stroke="#9e5b42" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="cat-name">Michi Dramático</span>
+        <span class="cat-caption">«¿Ya no me quieres?»</span>
+        <span class="cat-pat-label">pat pat pat ♡</span>
+      </button>
+
+      <button class="cat-sticker cat-cream" type="button" data-cat="Panquecito" aria-label="Acariciar a Panquecito">
+        <span class="cat-sticker-tape" aria-hidden="true">✦</span>
+        <svg class="cat-art" viewBox="0 0 180 160" role="img" aria-label="Gatito color crema con expresión tranquila">
+          <path class="cat-tail" d="M131 124 Q165 129 157 94 Q154 81 141 85" fill="none" stroke="var(--cat-fur)" stroke-width="15" stroke-linecap="round"/>
+          <ellipse cx="91" cy="120" rx="53" ry="30" fill="var(--cat-fur)"/>
+          <path d="M45 69 L40 26 Q60 35 74 49 Q94 42 110 49 L139 26 L134 78 Q130 111 90 115 Q47 111 45 69Z" fill="var(--cat-fur)" stroke="var(--cat-outline)" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M49 45 L45 32 L65 51 M119 51 L134 32 L130 57" fill="none" stroke="#e2c6a5" stroke-width="5" stroke-linecap="round"/>
+          <path d="M60 78 Q70 70 79 78 M102 78 Q111 70 120 78" fill="none" stroke="#51465a" stroke-width="4" stroke-linecap="round"/>
+          <path d="M85 92 Q90 87 95 92 Q90 99 85 92Z" fill="#bc7b8f"/><path d="M90 98 Q83 104 77 99 M90 98 Q97 104 103 99" fill="none" stroke="#76616a" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M65 93 L37 90 M65 100 L36 104 M115 93 L144 90 M115 100 L145 104" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <path d="M73 116 Q90 108 107 116" fill="none" stroke="#fff5e8" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <span class="cat-name">Panquecito</span>
+        <span class="cat-caption">«Acepto sobornos de mimos»</span>
+        <span class="cat-pat-label">pat pat pat ♡</span>
+      </button>
+
+      <button class="cat-sticker cat-gray" type="button" data-cat="Señor Bigotes" aria-label="Acariciar al Señor Bigotes">
+        <span class="cat-sticker-tape" aria-hidden="true">♡</span>
+        <svg class="cat-art" viewBox="0 0 180 160" role="img" aria-label="Gatito gris con expresión seria">
+          <path class="cat-tail" d="M132 122 Q168 116 157 82 Q151 70 139 81" fill="none" stroke="var(--cat-fur)" stroke-width="15" stroke-linecap="round"/>
+          <ellipse cx="91" cy="120" rx="53" ry="30" fill="var(--cat-fur)"/>
+          <path d="M45 69 L39 25 Q60 34 74 49 Q94 42 110 49 L139 25 L134 78 Q130 111 90 115 Q47 111 45 69Z" fill="var(--cat-fur)" stroke="var(--cat-outline)" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M49 44 L44 31 L65 51 M119 51 L135 30 L130 57" fill="none" stroke="#9ca0b5" stroke-width="5" stroke-linecap="round"/>
+          <path d="M59 75 Q69 69 79 77 M101 77 Q111 69 121 75" fill="none" stroke="#27293b" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="69" cy="79" rx="3.5" ry="5" fill="#d7f4d8"/><ellipse cx="111" cy="79" rx="3.5" ry="5" fill="#d7f4d8"/>
+          <path d="M86 92 Q90 87 94 92 Q90 98 86 92Z" fill="#dca6b7"/><path d="M90 98 Q85 102 80 99 M90 98 Q97 102 102 96" fill="none" stroke="#454657" stroke-width="2.3" stroke-linecap="round"/>
+          <path d="M65 93 L37 88 M65 100 L36 105 M115 93 L144 88 M115 100 L145 105" stroke="#e2e2ec" stroke-width="2" stroke-linecap="round"/>
+          <path d="M55 63 Q72 57 82 65 M98 65 Q110 57 126 63" fill="none" stroke="#646b80" stroke-width="3"/>
+        </svg>
+        <span class="cat-name">Señor Bigotes</span>
+        <span class="cat-caption">«No estoy feliz. Bueno, sí»</span>
+        <span class="cat-pat-label">pat pat pat ♡</span>
+      </button>
+    </div>
+
+    <div class="cat-interaction-panel">
+      <div class="cat-paw-counter" aria-hidden="true">🐾</div>
+      <p id="catPetMessage" aria-live="polite">Los michis están listos. Prometen no juzgar la cantidad de pat pat pat.</p>
+      <div class="cat-pet-count"><strong id="catPetCount">0</strong><span>caricias repartidas</span></div>
+      <button class="btn btn-outline" id="catAllButton" type="button">Darles mimos a los tres ♡</button>
+    </div>
+  </div>
 </section>
 
 <!-- =========================================
@@ -3239,9 +3751,229 @@ commentForm.addEventListener(
 
 
 /* =========================================
+   TWO MONTHS — PUZZLES + CARTA
+========================================= */
+(() => {
+  const pictureBoard = document.getElementById('annivPicturePuzzle');
+  const wordBoard = document.getElementById('annivWordPuzzle');
+  if (!pictureBoard || !wordBoard) return;
+
+  const pictureStatus = document.getElementById('picturePuzzleStatus');
+  const wordStatus = document.getElementById('wordPuzzleStatus');
+  const unlock = document.getElementById('annivUnlock');
+  const letter = document.getElementById('annivLetter');
+  const openLetter = document.getElementById('openAnnivLetter');
+  let pictureSolved = false;
+  let wordsSolved = false;
+
+  // Ilustración original dibujada en el navegador: cielo, luna y dos estrellas unidas.
+  function makeAnniversaryArtwork() {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 720;
+    const c = canvas.getContext('2d');
+    const bg = c.createLinearGradient(0, 0, 720, 720);
+    bg.addColorStop(0, '#17152e'); bg.addColorStop(.52, '#382344'); bg.addColorStop(1, '#0b1025');
+    c.fillStyle = bg; c.fillRect(0, 0, 720, 720);
+    for (let i=0;i<115;i++) {
+      const x=(i*197+43)%720, y=(i*313+71)%720, r=(i%4===0)?2.8:1.35;
+      c.beginPath(); c.arc(x,y,r,0,Math.PI*2); c.fillStyle=i%5===0?'#ffd9ef':'#e8dcff'; c.globalAlpha=.35+(i%6)*.1; c.fill();
+    }
+    c.globalAlpha=1;
+    const halo=c.createRadialGradient(360,290,15,360,290,260);
+    halo.addColorStop(0,'#f3b9df35'); halo.addColorStop(1,'#f3b9df00'); c.fillStyle=halo; c.fillRect(80,20,560,560);
+    c.save(); c.shadowColor='#ffe2f5'; c.shadowBlur=55;
+    const moon=c.createRadialGradient(255,220,10,300,260,145);
+    moon.addColorStop(0,'#fff8e9'); moon.addColorStop(.7,'#f5d9e9'); moon.addColorStop(1,'#bca9d8');
+    c.fillStyle=moon; c.beginPath(); c.arc(300,260,112,0,Math.PI*2); c.fill(); c.restore();
+    c.globalCompositeOperation='destination-out'; c.beginPath(); c.arc(350,215,104,0,Math.PI*2); c.fill(); c.globalCompositeOperation='source-over';
+    // Hilo luminoso que conecta dos estrellas.
+    c.beginPath(); c.moveTo(150,475); c.bezierCurveTo(245,360,430,575,570,390); c.strokeStyle='#ffc9e8'; c.lineWidth=3; c.globalAlpha=.75; c.shadowColor='#ffb9e5'; c.shadowBlur=18; c.stroke(); c.shadowBlur=0; c.globalAlpha=1;
+    function star(x,y,r,color){c.save();c.translate(x,y);c.shadowColor=color;c.shadowBlur=35;c.fillStyle=color;c.beginPath();for(let i=0;i<8;i++){let a=-Math.PI/2+i*Math.PI/4,rr=i%2===0?r:r*.22;c.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}c.closePath();c.fill();c.restore()}
+    star(150,475,27,'#ffe0a8'); star(570,390,32,'#ffc5e9');
+    c.textAlign='center'; c.shadowColor='#f8bfe9'; c.shadowBlur=18; c.fillStyle='#fff0fa'; c.font='italic 46px Georgia'; c.fillText('two months',360,605); c.shadowBlur=0;
+    c.fillStyle='#d9c6e8'; c.font='18px Georgia'; c.fillText('one little universe',360,642);
+    return canvas.toDataURL('image/png');
+  }
+
+  const artwork = makeAnniversaryArtwork();
+  pictureBoard.style.setProperty('--puzzle-image', `url("${artwork}")`);
+  let picture = [];
+  const solvedPicture = [0,1,2,3,4,5,6,7,8];
+  function isAdjacent(a,b){return Math.abs(Math.floor(a/3)-Math.floor(b/3))+Math.abs(a%3-b%3)===1}
+  function shufflePicture(){
+    picture=solvedPicture.slice(); let blank=8, previous=-1;
+    for(let i=0;i<100;i++){
+      const choices=[]; for(let j=0;j<9;j++) if(isAdjacent(blank,j)&&j!==previous) choices.push(j);
+      const next=choices[Math.floor(Math.random()*choices.length)];
+      [picture[blank],picture[next]]=[picture[next],picture[blank]]; previous=blank; blank=next;
+    }
+    pictureSolved=false; pictureStatus.textContent='¡Vamos! Ya casi puedes ver la ilustración completa.'; renderPicture(); updateUnlock();
+  }
+  function renderPicture(){
+    pictureBoard.innerHTML='';
+    picture.forEach((piece,slot)=>{
+      const b=document.createElement('button'); b.type='button'; b.className='anniv-tile'+(piece===8?' empty':'');
+      b.setAttribute('aria-label',piece===8?'Espacio vacío':`Pieza ${piece+1}`);
+      if(piece!==8){const x=piece%3,y=Math.floor(piece/3);b.style.backgroundPosition=`${x*50}% ${y*50}%`;b.addEventListener('click',()=>movePicture(slot));}
+      pictureBoard.appendChild(b);
+    });
+  }
+  function movePicture(slot){
+    const blank=picture.indexOf(8); if(!isAdjacent(slot,blank)) {pictureStatus.textContent='Prueba con una pieza que esté junto al espacio vacío.';return;}
+    [picture[slot],picture[blank]]=[picture[blank],picture[slot]]; renderPicture();
+    if(picture.every((v,i)=>v===i)){pictureSolved=true;pictureStatus.textContent='¡Lo conseguiste! La imagen volvió a estar completa. ♡';updateUnlock();}
+  }
+  document.getElementById('shufflePicturePuzzle').addEventListener('click',shufflePicture);
+  pictureBoard.addEventListener('keydown',e=>{
+    if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;
+    e.preventDefault();const blank=picture.indexOf(8);let target=-1;
+    if(e.key==='ArrowUp'&&blank<6)target=blank+3;
+    if(e.key==='ArrowDown'&&blank>2)target=blank-3;
+    if(e.key==='ArrowLeft'&&blank%3<2)target=blank+1;
+    if(e.key==='ArrowRight'&&blank%3>0)target=blank-1;
+    if(target>=0)movePicture(target);
+  });
+
+  const correctWords=['Que mi silencio','nunca te haga pensar','que me olvidé de ti;','aunque no escriba,','sigues presente','en un rincón','de mi corazón.'];
+  let words=[]; let selectedWord=-1;
+  function shuffleWords(){
+    words=correctWords.map((_,i)=>i);
+    do {for(let i=words.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[words[i],words[j]]=[words[j],words[i]];}} while(words.every((v,i)=>v===i));
+    selectedWord=-1;wordsSolved=false;wordStatus.textContent='Toca dos tarjetas para intercambiar sus lugares.';renderWords();updateUnlock();
+  }
+  function renderWords(){
+    wordBoard.innerHTML='';
+    words.forEach((wordIndex,slot)=>{
+      const b=document.createElement('button');b.type='button';b.className='word-tile'+(selectedWord===slot?' selected':'');b.textContent=correctWords[wordIndex];
+      b.setAttribute('aria-pressed',selectedWord===slot?'true':'false');
+      b.addEventListener('click',()=>{
+        if(selectedWord===-1){selectedWord=slot;renderWords();return;}
+        if(selectedWord===slot){selectedWord=-1;renderWords();return;}
+        [words[selectedWord],words[slot]]=[words[slot],words[selectedWord]];selectedWord=-1;
+        wordsSolved=words.every((v,i)=>v===i);renderWords();
+        if(wordsSolved)wordStatus.textContent='Esa es. A veces el silencio también puede decir cuánto importa alguien. ♡';
+        else wordStatus.textContent='Vas encontrando el orden. Sigue probando.';
+        updateUnlock();
+      });wordBoard.appendChild(b);
+    });
+  }
+  document.getElementById('shuffleWordPuzzle').addEventListener('click',shuffleWords);
+  function updateUnlock(){unlock.hidden=!(pictureSolved&&wordsSolved);}
+  openLetter.addEventListener('click',()=>{letter.hidden=false;openLetter.textContent='Mi carta está abierta ♡';openLetter.disabled=true;letter.scrollIntoView({behavior:'smooth',block:'start'});});
+  shufflePicture();shuffleWords();
+})();
+
+/* =========================================
    FIN
 ========================================= */
 
+</script>
+
+
+<script>
+(() => {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const progressFill = document.getElementById('siteProgressFill');
+  const backTop = document.getElementById('backToTop');
+  const updateScrollUI = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    if (progressFill) progressFill.style.width = `${ratio * 100}%`;
+    if (backTop) backTop.classList.toggle('visible', window.scrollY > 560);
+  };
+  window.addEventListener('scroll', updateScrollUI, { passive: true });
+  window.addEventListener('resize', updateScrollUI);
+  updateScrollUI();
+  backTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' }));
+
+  // Sir Tiburcio no se queda quieto: asoma la cabeza, chapotea y suelta cumplidos.
+  const sharkScene = document.getElementById('sharkScene');
+  const sharkMessage = document.getElementById('sharkMessage');
+  const sharkSplash = document.getElementById('sharkSplashButton');
+  const sharkCompliment = document.getElementById('sharkComplimentButton');
+  const sharkLines = [
+    '«Nati, no soy biólogo marino, pero puedo confirmar que eres una joyita del océano». ♡',
+    '«He cruzado siete mares y todavía no encuentro algo tan bonito como tu sonrisa».',
+    '«Mi entrenamiento decía que debía temerle a los humanos… pero contigo solo me pongo nervioso».',
+    '«¿Tienes mapa? Porque este tiburón elegante acaba de perderse en tu mirada».',
+    '«Vine por un baño relajante y terminé sonrojado. Qué peligro contigo, Nati».',
+    '«El océano es enorme, pero mi piropo favorito siempre va a ser para ti». ♡'
+  ];
+  let lastSharkLine = 0;
+  function showSharkLine() {
+    if (!sharkMessage) return;
+    let next = Math.floor(Math.random() * sharkLines.length);
+    if (sharkLines.length > 1 && next === lastSharkLine) next = (next + 1) % sharkLines.length;
+    lastSharkLine = next;
+    sharkMessage.classList.remove('shark-message-pop');
+    void sharkMessage.offsetWidth;
+    sharkMessage.textContent = sharkLines[next];
+    sharkMessage.classList.add('shark-message-pop');
+  }
+  sharkCompliment?.addEventListener('click', showSharkLine);
+  sharkSplash?.addEventListener('click', () => {
+    if (!sharkScene) return;
+    sharkScene.classList.remove('is-splashing');
+    void sharkScene.offsetWidth;
+    sharkScene.classList.add('is-splashing');
+    showSharkLine();
+    if (!reducedMotion) {
+      const pool = sharkScene.getBoundingClientRect();
+      for (let i = 0; i < 12; i++) {
+        const drop = document.createElement('span');
+        drop.className = 'splash-drop';
+        drop.style.left = `${22 + Math.random() * 56}%`;
+        drop.style.top = `${48 + Math.random() * 23}%`;
+        drop.style.setProperty('--drop-x', `${(Math.random() - .5) * 100}px`);
+        drop.style.setProperty('--drop-y', `${-30 - Math.random() * 65}px`);
+        sharkScene.appendChild(drop);
+        window.setTimeout(() => drop.remove(), 1050);
+      }
+    }
+    window.setTimeout(() => sharkScene.classList.remove('is-splashing'), 2300);
+  });
+
+  // Acariciar gatitos: cada toque mueve sus orejitas/cuerpo y suma una caricia.
+  const cats = [...document.querySelectorAll('.cat-sticker')];
+  const petCount = document.getElementById('catPetCount');
+  const petMessage = document.getElementById('catPetMessage');
+  const allCatsButton = document.getElementById('catAllButton');
+  let pets = 0;
+  const petLines = [
+    'Prrr… el michi acaba de activar su motorcito de felicidad. ♡',
+    'Pat pat pat recibido. El gatito exige que no te detengas nunca.',
+    'Ese michi ya te adoptó. No acepta devoluciones.',
+    '¡Orejas en modo avión y ronroneo al máximo! Qué buenos mimos.',
+    'El gato está fingiendo que no le importa… pero quiere otros diez cariñitos.',
+    'Se ha desbloqueado un nuevo nivel de ternura. Sigue así, Nati.'
+  ];
+  function patCat(cat) {
+    if (!cat) return;
+    pets++;
+    if (petCount) petCount.textContent = pets;
+    if (petMessage) petMessage.textContent = `${cat.dataset.cat}: ${petLines[Math.floor(Math.random() * petLines.length)]}`;
+    cat.classList.remove('is-patting');
+    void cat.offsetWidth;
+    cat.classList.add('is-patting');
+    window.setTimeout(() => cat.classList.remove('is-patting'), 1150);
+    if (!reducedMotion) {
+      const heart = document.createElement('span');
+      heart.className = 'cat-heart-pop';
+      heart.textContent = ['♡', '♥', '✧', '♡'][Math.floor(Math.random() * 4)];
+      cat.appendChild(heart);
+      window.setTimeout(() => heart.remove(), 1050);
+      const paw = document.createElement('span');
+      paw.className = 'cat-paw-pop';
+      paw.textContent = '🐾';
+      cat.appendChild(paw);
+      window.setTimeout(() => paw.remove(), 1050);
+    }
+  }
+  cats.forEach(cat => cat.addEventListener('click', () => patCat(cat)));
+  allCatsButton?.addEventListener('click', () => {
+    cats.forEach((cat, index) => window.setTimeout(() => patCat(cat), index * (reducedMotion ? 0 : 220)));
+  });
+})();
 </script>
 
 </body>
